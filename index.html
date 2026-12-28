@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>🚀 КВИЗ МОЕЙ ЛЮБИМОСТИ 💖</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+    position: relative;
+    color: #fff;
+  }
+
+  /* Звёздное небо */
+  .stars, .stars2, .stars3 {
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+  .stars  { background: transparent; box-shadow:
+    50px 80px #fff, 150px 200px #fff, 300px 50px #fff,
+    450px 300px #fff, 600px 120px #fff, 750px 400px #fff,
+    100px 500px #fff, 250px 600px #fff, 500px 550px #fff,
+    700px 650px #fff, 850px 200px #fff, 950px 500px #fff;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  .stars2 { box-shadow:
+    20px 150px #fff, 180px 350px #fff, 380px 250px #fff,
+    520px 450px #fff, 680px 100px #fff, 820px 320px #fff,
+    140px 680px #fff, 360px 720px #fff, 580px 680px #fff,
+    780px 580px #fff, 920px 120px #fff, 60px 420px #fff;
+    animation: twinkle 4s infinite ease-in-out 1s;
+  }
+  .stars3 { box-shadow:
+    80px 250px rgba(255,255,255,0.6), 220px 100px rgba(255,255,255,0.6),
+    420px 400px rgba(255,255,255,0.6), 620px 280px rgba(255,255,255,0.6),
+    820px 480px rgba(255,255,255,0.6), 180px 580px rgba(255,255,255,0.6),
+    480px 720px rgba(255,255,255,0.6), 720px 180px rgba(255,255,255,0.6);
+    animation: twinkle 5s infinite ease-in-out 2s;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .planet {
+    position: fixed;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff7eb3, #ff3d7f 40%, #7a2e6b 100%);
+    box-shadow:
+      inset -30px -30px 60px rgba(0,0,0,0.5),
+      0 0 80px rgba(255,126,179,0.4);
+    animation: floatPlanet 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .planet::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 340px; height: 60px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+  }
+  @keyframes floatPlanet {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(20px); }
+  }
+
+  .shooting-star {
+    position: fixed;
+    top: 20%; left: -100px;
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    transform: rotate(-20deg);
+    animation: shoot 6s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes shoot {
+    0% { transform: translate(0, 0) rotate(-20deg); opacity: 0; }
+    10% { opacity: 1; }
+    40% { transform: translate(120vw, 60vh) rotate(-20deg); opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* ========== ПАДАЮЩИЕ СЕРДЦА ========== */
+  .falling-heart {
+    position: fixed;
+    top: 0;
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0 0 25px rgba(255, 60, 120, 0.7));
+  }
+  .heart-1 { width: 260px; height: 260px; left: 20px;  animation: fall1 14s linear infinite, sway1 3s ease-in-out infinite; }
+  .heart-2 { width: 180px; height: 180px; right: 30px; animation: fall2 18s linear infinite, sway2 4s ease-in-out infinite; animation-delay: -5s; }
+  .heart-3 { width: 140px; height: 140px; left: 15%;  animation: fall3 22s linear infinite, sway3 3.5s ease-in-out infinite; animation-delay: -10s; }
+  .heart-4 { width: 100px; height: 100px; right: 15%; animation: fall4 26s linear infinite, sway4 4.5s ease-in-out infinite; animation-delay: -15s; }
+
+  @keyframes fall1 { 0% { top: -300px; } 100% { top: 110vh; } }
+  @keyframes fall2 { 0% { top: -220px; } 100% { top: 110vh; } }
+  @keyframes fall3 { 0% { top: -180px; } 100% { top: 110vh; } }
+  @keyframes fall4 { 0% { top: -140px; } 100% { top: 110vh; } }
+
+  @keyframes sway1 { 0%,100% { transform: translateX(0) rotate(-6deg); } 50% { transform: translateX(25px) rotate(6deg); } }
+  @keyframes sway2 { 0%,100% { transform: translateX(0) rotate(6deg); } 50% { transform: translateX(-20px) rotate(-6deg); } }
+  @keyframes sway3 { 0%,100% { transform: translateX(0) rotate(-5deg); } 50% { transform: translateX(18px) rotate(5deg); } }
+  @keyframes sway4 { 0%,100% { transform: translateX(0) rotate(5deg); } 50% { transform: translateX(-15px) rotate(-5deg); } }
+
+  .heart-shape {
+    position: relative;
+    width: 100%; height: 100%;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: transform 0.3s;
+  }
+  .heart-shape:hover { transform: scale(1.08); }
+
+  .heart-clip {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #ff3d7f 0%, #ff7eb3 50%, #ff3d7f 100%);
+    clip-path: path('M160,290 C160,290 30,200 30,110 C30,60 70,25 110,25 C140,25 160,45 160,75 C160,45 180,25 210,25 C250,25 290,60 290,110 C290,200 160,290 160,290 Z');
+    overflow: hidden;
+  }
+  .heart-clip::before {
+    content: '';
+    position: absolute;
+    top: 15%; left: 20%;
+    width: 40%; height: 30%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.6), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .heart-photo {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    clip-path: path('M160,290 C160,290 30,200 30,110 C30,60 70,25 110,25 C140,25 160,45 160,75 C160,45 180,25 210,25 C250,25 290,60 290,110 C290,200 160,290 160,290 Z');
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .heart-photo.loaded { opacity: 1; }
+
+  .heart-upload-hint {
+    position: absolute; inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    pointer-events: none;
+    transition: opacity 0.4s;
+    padding: 15px;
+  }
+  .heart-upload-hint .camera {
+    font-size: 50px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4));
+  }
+  .heart-upload-hint .text { font-size: 14px; letter-spacing: 0.5px; }
+  .heart-photo.loaded ~ .heart-upload-hint { opacity: 0; }
+
+  .heart-2 .heart-upload-hint .camera { font-size: 36px; }
+  .heart-2 .heart-upload-hint .text { font-size: 11px; }
+  .heart-3 .heart-upload-hint .camera { font-size: 28px; }
+  .heart-3 .heart-upload-hint .text { font-size: 10px; }
+  .heart-4 .heart-upload-hint .camera { font-size: 22px; }
+  .heart-4 .heart-upload-hint .text { font-size: 9px; }
+
+  input[type="file"].photo-input { display: none; }
+
+  /* ========== ОСНОВНОЙ КОНТЕЙНЕР ========== */
+  .container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.5),
+      0 0 40px rgba(138, 100, 255, 0.2);
+    position: relative;
+    z-index: 10;
+    animation: fadeIn 0.8s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, #a78bfa, #f472b6, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+
+  .progress {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+  .progress span {
+    color: #f472b6;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+  }
+
+  .progress-bar {
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #a78bfa, #f472b6, #60a5fa);
+    width: 0%;
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 15px rgba(244, 114, 182, 0.6);
+  }
+
+  .question {
+    font-size: 20px;
+    margin-bottom: 28px;
+    line-height: 1.5;
+    text-align: center;
+    color: #f1f5f9;
+    animation: slideIn 0.5s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .options { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    padding: 16px 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #e2e8f0;
+    text-align: left;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .option:hover:not(:disabled) {
+    background: rgba(167, 139, 250, 0.15);
+    border-color: #a78bfa;
+    transform: translateX(8px);
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+  }
+  .option.correct {
+    background: rgba(34, 197, 94, 0.2);
+    border-color: #22c55e;
+    color: #86efac;
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.4);
+  }
+  .option.wrong {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: #ef4444;
+    color: #fca5a5;
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.4);
+  }
+  .option:disabled { cursor: not-allowed; }
+
+  .feedback {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 16px;
+    min-height: 24px;
+    font-weight: 600;
+  }
+  .feedback.correct { color: #86efac; text-shadow: 0 0 10px rgba(34,197,94,0.5); }
+  .feedback.wrong { color: #fca5a5; text-shadow: 0 0 10px rgba(239,68,68,0.5); }
+
+  .btn-next {
+    display: none;
+    margin: 22px auto 0;
+    padding: 13px 32px;
+    background: linear-gradient(135deg, #a78bfa, #f472b6);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 5px 20px rgba(167, 139, 250, 0.4);
+  }
+  .btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(244, 114, 182, 0.6);
+  }
+
+  /* ========== ФИНАЛЬНЫЙ ЭКРАН (СЮРПРИЗ ДЛЯ ПОБЕДИТЕЛЯ) ========== */
+  .final-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: radial-gradient(ellipse at center, #2d1b4e 0%, #090a0f 100%);
+    overflow-y: auto;
+    padding: 40px 20px;
+    animation: fadeIn 1s ease;
+  }
+
+  .final-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+    animation: scaleIn 1s ease 0.3s both;
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .final-title {
+    font-size: 56px;
+    font-weight: 900;
+    margin-bottom: 30px;
+    background: linear-gradient(90deg, #fbbf24, #f472b6, #a78bfa, #60a5fa, #f472b6);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(244,114,182,0.5));
+  }
+  @keyframes gradientMove {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .final-heart {
+    width: 420px;
+    height: 420px;
+    margin: 0 auto 40px;
+    position: relative;
+    filter: drop-shadow(0 0 60px rgba(255, 60, 120, 0.8));
+    animation: heartbeat 1.5s ease-in-out infinite;
+    cursor: pointer;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.06); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.04); }
+  }
+  .final-heart:hover { filter: drop-shadow(0 0 80px rgba(255, 60, 120, 1)); }
+
+  .final-heart-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #ff3d7f 0%, #ff7eb3 50%, #ff3d7f 100%);
+    clip-path: path('M210,380 C210,380 40,260 40,145 C40,80 95,35 145,35 C185,35 210,60 210,100 C210,60 235,35 275,35 C325,35 380,80 380,145 C380,260 210,380 210,380 Z');
+  }
+  .final-heart-bg::before {
+    content: '';
+    position: absolute;
+    top: 15%; left: 20%;
+    width: 40%; height: 30%;
+    background: radial-gradient(ellipse, rgba(255,255,255,0.5), transparent 70%);
+    border-radius: 50%;
+  }
+
+  .final-heart-photo {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    clip-path: path('M210,380 C210,380 40,260 40,145 C40,80 95,35 145,35 C185,35 210,60 210,100 C210,60 235,35 275,35 C325,35 380,80 380,145 C380,260 210,380 210,380 Z');
+    opacity: 0;
+    transition: opacity 0.6s;
+  }
+  .final-heart-photo.loaded { opacity: 1; }
+
+  .final-heart-hint {
+    position: absolute; inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    pointer-events: none;
+    transition: opacity 0.4s;
+    padding: 30px;
+  }
+  .final-heart-hint .icon { font-size: 80px; margin-bottom: 15px; }
+  .final-heart-hint .text { font-size: 20px; letter-spacing: 0.5px; }
+  .final-heart-photo.loaded ~ .final-heart-hint { opacity: 0; }
+
+  #finalPhotoInput { display: none; }
+
+  .final-message-text {
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 30px auto 40px;
+    padding: 0 20px;
+    max-width: 800px;
+    color: #fff;
+    text-shadow:
+      0 0 20px rgba(244,114,182,0.6),
+      0 0 40px rgba(167,139,250,0.4);
+    animation: textAppear 1.5s ease 0.8s both;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  @keyframes textAppear {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .final-signature {
+    font-size: 24px;
+    color: #f472b6;
+    font-style: italic;
+    margin-top: 20px;
+    text-shadow: 0 0 15px rgba(244,114,182,0.5);
+    animation: textAppear 1.5s ease 1.2s both;
+  }
+
+  .btn-close-final {
+    margin-top: 40px;
+    padding: 14px 36px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+  .btn-close-final:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255,255,255,0.2);
+  }
+
+  /* ========== КОНФЕТТИ ========== */
+  .confetti {
+    position: fixed;
+    top: -20px;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 99;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Адаптив */
+  @media (max-width: 768px) {
+    .heart-1 { width: 180px; height: 180px; left: 5px; }
+    .heart-2 { width: 130px; height: 130px; right: 10px; }
+    .heart-3 { width: 100px; height: 100px; left: 5%; }
+    .heart-4 { width: 70px; height: 70px; right: 5%; }
+    .final-heart { width: 300px; height: 300px; }
+    .final-title { font-size: 40px; }
+    .final-message-text { font-size: 26px; }
+    .final-heart-hint .icon { font-size: 60px; }
+    .final-heart-hint .text { font-size: 16px; }
+  }
+  @media (max-width: 480px) {
+    .heart-3, .heart-4 { display: none; }
+    .final-heart { width: 240px; height: 240px; }
+    .final-title { font-size: 32px; }
+    .final-message-text { font-size: 22px; }
+    .final-signature { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+  <div class="planet"></div>
+  <div class="shooting-star"></div>
+
+  <!-- 4 ПАДАЮЩИХ СЕРДЦА -->
+  <div class="falling-heart heart-1">
+    <label class="heart-shape" for="photo1" title="">
+      <div class="heart-clip"></div>
+      <div class="heart-photo" data-heart="1"></div>
+      <div class="heart-upload-hint">
+        <div class="camera">💖</div>
+        <div class="text"> ахуеть как люблю тебя💖</div>
+      </div>
+    </label>
+    <input type="file" class="photo-input" id="photo1" accept="image/*" data-target="1">
+  </div>
+
+  <div class="falling-heart heart-2">
+    <label class="heart-shape" for="photo2" title="Загрузить фото">
+      <div class="heart-clip"></div>
+      <div class="heart-photo" data-heart="2"></div>
+      <div class="heart-upload-hint">
+        <div class="camera">💖</div>
+        <div class="text">писько моя💕</div>
+      </div>
+    </label>
+    <input type="file" class="photo-input" id="photo2" accept="image/*" data-target="2">
+  </div>
+
+  <div class="falling-heart heart-3">
+    <label class="heart-shape" for="photo3" title="Загрузить фото">
+      <div class="heart-clip"></div>
+      <div class="heart-photo" data-heart="3"></div>
+      <div class="heart-upload-hint">
+        <div class="camera">💖</div>
+        <div class="text">сука рыбость моя💗</div>
+      </div>
+    </label>
+    <input type="file" class="photo-input" id="photo3" accept="image/*" data-target="3">
+  </div>
+
+  <div class="falling-heart heart-4">
+    <label class="heart-shape" for="photo4" title="">
+      <div class="heart-clip"></div>
+      <div class="heart-photo" data-heart="4"></div>
+      <div class="heart-upload-hint">
+        <div class="camera">💖</div>
+        <div class="text">давай навсегда</div>
+      </div>
+    </label>
+    <input type="file" class="photo-input" id="photo4" accept="image/*" data-target="4">
+  </div>
+
+  <!-- ОСНОВНОЙ КОНТЕЙНЕР -->
+  <div class="container">
+    <div id="quiz">
+      <h1>🚀 НАСКОЛЬКО ТЫ ЛЮБИШЬ МЕНЯ ПОВЕЛИТЕЛЯ 🌌</h1>
+      <div class="progress">Правильных ответов: <span id="score">0</span> / 5</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="question" id="question"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn-next" id="nextBtn">СЛЕДУЮЩИЙ НАХУЙ →</button>
+    </div>
+  </div>
+
+  <!-- ========== ФИНАЛЬНЫЙ ЭКРАН (СЮРПРИЗ ДЛЯ ПОБЕДИТЕЛЯ) ========== -->
+  <div class="final-screen" id="finalScreen">
+    <div class="final-content">
+      <h1 class="final-title">🎉 ПОБЕДИТЕЛЬНИЦА МОЯ 🎉</h1>
+
+      <label for="finalPhotoInput" class="final-heart" title="10.jpg">
+        <div class="final-heart-bg"></div>
+        <div class="final-heart-photo" id="finalHeartPhoto"></div>
+        <div class="final-heart-hint">
+          <div class="icon">💖</div>
+          <div class="text">💖</div>
+        </div>
+      </label>
+      <input type="file" id="finalPhotoInput" accept="image/*">
+
+      <!-- ✏️ МЕНЯЙ ТЕКСТ ЗДЕСЬ ✏️ -->
+      <div class="final-message-text" id="finalMessageText">ТЫ СУКА ТАКАЯ МОЛОДЕЦ БЛЯТЬ ГОРЖУСЬ ТОБОЙ СУКА 🌟</div>
+
+      <!-- ✏️ МЕНЯЙ ПОДПИСЬ ЗДЕСЬ ✏️ -->
+      <div class="final-signature">— ЛЮБЛЮ ТЕБЯ ДИКО 💫</div>
+
+      <button class="btn-close-final" onclick="closeFinal()">✨ ОК ПОШЕЛ НАХУЙ У МЕНЯ ДРУГОЙ✨</button>
+    </div>
+  </div>
+
+<script>
+// ========== ЗАГРУЗКА ФОТО В ПАДАЮЩИЕ СЕРДЦА ==========
+document.querySelectorAll('.photo-input').forEach(input => {
+  input.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const targetId = e.target.dataset.target;
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      const photoEl = document.querySelector(`.heart-photo[data-heart="${targetId}"]`);
+      photoEl.style.backgroundImage = `url(${event.target.result})`;
+      photoEl.classList.add('loaded');
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
+// ========== ЗАГРУЗКА ФОТО В ФИНАЛЬНОЕ СЕРДЦЕ ==========
+document.getElementById('finalPhotoInput').addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    const photo = document.getElementById('finalHeartPhoto');
+    photo.style.backgroundImage = `url(${event.target.result})`;
+    photo.classList.add('loaded');
+  };
+  reader.readAsDataURL(file);
+});
+
+// ========== КОНФЕТТИ ==========
+function launchConfetti() {
+  const colors = ['#f472b6', '#a78bfa', '#60a5fa', '#fbbf24', '#22c55e', '#ef4444'];
+  const shapes = ['💖', '✨', '⭐', '🌟', '💫', '💕'];
+  for (let i = 0; i < 100; i++) {
+    setTimeout(() => {
+      const confetti = document.createElement('div');
+      confetti.className = 'confetti';
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+      confetti.style.animationDelay = Math.random() * 0.5 + 's';
+      if (Math.random() > 0.5) {
+        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+        confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        confetti.style.background = 'transparent';
+      } else {
+        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      }
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 6000);
+    }, i * 50);
+  }
+}
+
+function closeFinal() {
+  document.getElementById('finalScreen').style.display = 'none';
+}
+
+// ========== ВИКТОРИНА ==========
+const questions = [
+  { 
+    q: "СНЕГ ТАЕТ ОТ ТЕПЛА, А Я...?", 
+    options: ["ОТ ТЕБЯ", "ОТ СВОЕГО САМОГО ЛУЧШЕГО ПАРНЯ (НЕ ИСКРЕННЕ)", "ОТ СВОЕГО ЛУЧШЕГО ПАРНЯ (ИСКРЕННЕ)", "ЖИРАСТИЯЯЯЯЯ"], 
+    correct: 2 // "ОТ САМОГО ЛУЧШЕГО ПАРНЯ(ИСКРЕННЕ)" (индекс 3, так как счёт начинается с 0)
+  },
+  { 
+    q: "КАКОГО ЧИСЛА Я В ТЕБЯ ВЛЮБИЛСЯ?", 
+    options: ["29 ОКТЯБРЯ", "27 ОКТЯБРЯ", "СЕГОДНЯ", "ПАСХАЛО"], 
+    correct: 1 // "27 ОКТЯБРЯ"
+  },
+  { 
+    q: "ЧТО ПЕРВЫМ Я ПОДАРИЛ ТЕБЕ?", 
+    options: ["ЗППП", "СВОЮ ЛЮБОВЬ", "ФУГЛЕРА", "ДЕВСТВЕННОСТЬ"], 
+    correct: 3 // "ДЕВСТВЕННОСТЬ" (исправлено с 4 на 3, так как вариантов всего 4)
+  },
+  { 
+    q: "КАКОГО Я РОСТА?", 
+    options: ["181", "169", "178", "184"], 
+    correct: 3 // "184" (исправлено с 4 на 3)
+  },
+  { 
+    q: "ТЫ ВЫЙДЕШЬ ЗА МЕНЯ?", 
+    options: ["ДА", "КОНЕЧНО ДА", "СУПЕРСКИ ДА", "НЕ"], 
+    correct: [0, 1, 2] // Любой вариант с "ДА" считается правильным!
+  }
+];
+
+let current = 0, score = 0, answered = false;
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[current];
+  const questionEl = document.getElementById('question');
+  questionEl.textContent = q.q;
+  questionEl.style.animation = 'none';
+  setTimeout(() => questionEl.style.animation = 'slideIn 0.5s ease', 10);
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('feedback').className = 'feedback';
+  document.getElementById('nextBtn').style.display = 'none';
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(i, btn);
+    optionsDiv.appendChild(btn);
+  });
+}
+
+function selectAnswer(index, btn) {
+  if (answered) return;
+  answered = true;
+  const q = questions[current];
+  const buttons = document.querySelectorAll('.option');
+  const feedback = document.getElementById('feedback');
+  buttons.forEach(b => b.disabled = true);
+
+  // Проверяем, является ли ответ правильным (поддерживает и один ответ, и массив ответов)
+  const isCorrect = Array.isArray(q.correct) ? q.correct.includes(index) : index === q.correct;
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    feedback.textContent = '✨ УМНИЧКА МОЯ ДИКАЯ';
+    feedback.className = 'feedback correct';
+    score++;
+    document.getElementById('score').textContent = score;
+    document.getElementById('progressFill').style.width = (score / 5 * 100) + '%';
+    if (score === 5) {
+      launchConfetti();
+      setTimeout(() => {
+        document.getElementById('finalScreen').style.display = 'block';
+        launchConfetti();
+      }, 1200);
+      return;
+    }
+  } else {
+    btn.classList.add('wrong');
+    // Если ответов несколько, подсвечиваем все правильные
+    if (Array.isArray(q.correct)) {
+        q.correct.forEach(correctIndex => buttons[correctIndex].classList.add('correct'));
+    } else {
+        buttons[q.correct].classList.add('correct');
+    }
+    feedback.textContent = '💫 АХУЕЛА БЕЗ КУНИ 30 ДНЕЙ.';
+    feedback.className = 'feedback wrong';
+  }
+  document.getElementById('nextBtn').style.display = 'block';
+  document.getElementById('nextBtn').textContent = current < questions.length - 1 ? 'Следующий вопрос →' : 'Попробовать ещё раз';
+}
+
+document.getElementById('nextBtn').onclick = () => {
+  current++;
+  if (current >= questions.length) current = 0;
+  loadQuestion();
+};
+
+loadQuestion();
+</script>
+</body>
+</html>
